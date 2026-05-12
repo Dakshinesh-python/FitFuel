@@ -16,14 +16,14 @@ const Sidebar = () => {
   const displayName = profile?.name || user?.email?.split('@')[0] || 'Athlete';
 
   return (
-    <aside className="h-screen w-64 bg-dark-800 border-r border-white/5 flex flex-col fixed left-0 top-0 z-40">
+    <aside className="h-screen w-64 bg-dark-800 border-r border-white/5 hidden md:flex flex-col fixed left-0 top-0 z-40">
       {/* Logo */}
       <div className="px-6 py-6 border-b border-white/5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
             <Zap size={16} className="text-white" />
           </div>
-          <span className="text-white font-display font-bold text-lg">FitFuel AI</span>
+          <span className="text-white font-display font-bold text-lg text-cyan-500 uppercase tracking-wide">FitFuel AI</span>
         </div>
       </div>
 
@@ -38,7 +38,7 @@ const Sidebar = () => {
                 whileTap={{ scale: 0.97 }}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-150 ${
                   active
-                    ? 'bg-brand-500/15 text-brand-400 border border-brand-500/20'
+                    ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/20'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -47,7 +47,7 @@ const Sidebar = () => {
                 {active && (
                   <motion.div
                     layoutId="activeIndicator"
-                    className="ml-auto w-1.5 h-1.5 rounded-full bg-brand-400"
+                    className="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400"
                   />
                 )}
               </motion.div>
@@ -59,7 +59,7 @@ const Sidebar = () => {
       {/* User footer */}
       <div className="px-4 py-4 border-t border-white/5">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-xs font-bold text-white">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-xs font-bold text-white shadow-lg shadow-cyan-500/20">
             {displayName[0].toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">

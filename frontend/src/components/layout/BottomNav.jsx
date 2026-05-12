@@ -13,7 +13,7 @@ const BottomNav = () => {
   const { pathname } = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-dark-800 border-t border-white/5 pb-safe">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-dark-800 border-t border-white/5 pb-safe md:hidden">
       <div className="flex items-center justify-around px-2 py-3 max-w-md mx-auto">
         {navItems.map(({ to, label, icon: Icon }) => {
           const isActive = pathname.startsWith(to);
