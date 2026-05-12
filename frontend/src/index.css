@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ───────────────────────────────────── */
+:root {
+  --bg-primary:   #0B0E14;
+  --bg-secondary: #121620;
+  --bg-card:      #121620;
+  --border:       rgba(255,255,255,0.05);
+  --text-primary: #ffffff;
+  --text-muted:   #94A3B8;
+}
+
+/* ─── Base ────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: #232A3D; border-radius: 2px; }
+
+/* ─── Reusable component layer ────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-dark-800 border border-white/5 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-cyan-500 hover:bg-cyan-400 text-dark-900 font-bold rounded-xl
+           transition-all duration-200 active:scale-95 shadow-[0_0_15px_rgba(0,229,255,0.3)];
+  }
+
+  .btn-outline {
+    @apply border border-cyan-500/50 text-cyan-500 hover:bg-cyan-500/10 font-medium rounded-xl
+           transition-all duration-200 active:scale-95;
+  }
+
+  .glass {
+    background: rgba(18, 22, 32, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
